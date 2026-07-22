@@ -12,5 +12,6 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('l
 
 Route::middleware('auth')->group(function (): void {
     Route::get('/panel', [PanelController::class, 'index'])->name('panel');
+    Route::get('/operacion-demo', [PanelController::class, 'operationalDemo'])->name('operational.demo');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
